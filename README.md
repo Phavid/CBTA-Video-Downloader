@@ -4,9 +4,10 @@ This repository is part of the historical development lineage of Cambodian Blind
 
 ## Repository contents
 
-- `CBTA-Video-Downloader.zip` — an archived project source package.
-- `CBTA-Media-Center-Step205-Volume-Balance-Controls-.zip` — a historical CBTA Media Center Step205 source archive.
-- Android/Gradle project files and GitHub Actions configuration.
+- `CBTA-Video-Downloader.zip` — archived project source package.
+- `CBTA-Media-Center-Step205-Volume-Balance-Controls-.zip` — historical CBTA Media Center Step205 source archive.
+- `build.gradle.kts`, `settings.gradle.kts`, and `gradle.properties` — Gradle configuration files at the repository root.
+- `.github/workflows/android-build.yml` — GitHub Actions workflow.
 
 ## Important project distinction
 
@@ -16,9 +17,17 @@ The Step205 archive is a historical baseline artifact. This repository must not 
 
 Keep historical archives intact. Do not replace or delete them when preparing newer source snapshots.
 
+## Root-level structure review
+
+The current `main` branch tree contains the files listed above, but does not show an `app/` directory or Android source tree at the repository root. The root `settings.gradle.kts` includes an `:app` module and names the project `CBTA-Media-Center`, not `CBTA-Video-Downloader`.
+
+The current workflow unpacks `CBTA-Video-Downloader.zip` into a temporary directory, searches the extracted archive for `settings.gradle.kts`, and attempts to build the extracted project. Therefore, the archive's internal structure is essential to determining whether this workflow can succeed.
+
+These are source-layout observations only. The ZIP has not been extracted or inspected in this review, and the workflow has not been executed here. Do not infer that the Android project is complete or buildable from the presence of these configuration files.
+
 ## Build and verification
 
-Do not assume that an archive or workflow is build-ready merely because it is present. Review the source, dependencies, signing configuration, and workflow results before building an APK. Report device and TalkBack testing separately from automated build results.
+Before changing the workflow or source, inspect the ZIP contents and confirm that it contains a valid Gradle project with the expected `:app` module. Review dependencies and workflow results before building an APK. Report source review, automated tests, APK build, emulator testing, real-device testing, and TalkBack testing separately.
 
 ## Accessibility
 
